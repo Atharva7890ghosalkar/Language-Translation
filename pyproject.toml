@@ -1,2 +1,26 @@
+[project]
+name = "language-translation-nlp"
+version = "1.0.0"
+description = "Multilingual neural machine translation API powered by NLLB-200 and FastAPI"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.110.0",
+    "uvicorn>=0.28.0",
+    "pydantic>=2.6.0",
+    "torch>=2.2.0",
+    "transformers>=4.38.0",
+    "sentencepiece>=0.2.0",
+]
+
 [tool.vercel]
-entrypoint = "src.api.main:app" 
+entrypoint = "src.api.main:app"
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+torch = [
+    { index = "pytorch-cpu", marker = "sys_platform == 'linux'" },
+]
